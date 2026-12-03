@@ -1,14 +1,4 @@
 # hugo build output + caches
-/public/
 /resources/_gen/
 .hugo_build.lock
 
-# os / editor cruft
-.DS_Store
-Thumbs.db
-
-# voice reference "How to speak in the wired -Dr Wired mc Wired Hands"
-voice.md
-
-# internal assets (python scripts, reference docs, etc..)
-internal/*
