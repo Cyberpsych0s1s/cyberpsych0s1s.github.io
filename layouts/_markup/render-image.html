@@ -1,0 +1,10 @@
+{{ $src := .Destination }}
+{{ with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ end }}
+{{ if .IsBlock }}
+<figure class="drawing">
+  <img src="{{ $src }}" alt="{{ .PlainText }}">
+  <figcaption>{{ .Title }}</figcaption>
+</figure>
+{{ else }}
+<img src="{{ $src }}" alt="{{ .PlainText }}">
+{{ end }}

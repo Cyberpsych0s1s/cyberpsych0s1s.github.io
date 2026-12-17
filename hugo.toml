@@ -1,12 +1,15 @@
 baseURL = "https://almahri.dev/"
-title = "almahri.node"
-languageCode = "en"
-# date-only frontmatter resolves to local midnight; without this a post dated
-# "today" can read as future and get skipped when Actions builds in UTC.
+title = "Omar Almahri"
+locale = "en"
 timeZone = "Asia/Dubai"
+disableKinds = ["taxonomy", "term"]
 
-[menu]
-  [[menu.main]]
-    name = "now"
-    url = "/now/"
-    weight = 1
+[params]
+github = "https://github.com/Cyberpsych0s1s"
+youtube = "https://www.youtube.com/@Cyberpsych0_Omar"
+presenceURL = ""
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+[markup.highlight]
+codeFences = false

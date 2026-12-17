@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div id="readingPage">
+<a href="/">← Home</a>
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ if eq .Section "devlogs" }}{{ partial "posts.html" .RegularPages.ByDate.Reverse }}
+{{ else }}{{ range .RegularPages.ByWeight }}<a class="row" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+</div>
+{{ end }}
