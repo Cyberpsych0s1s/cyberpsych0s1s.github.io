@@ -1,0 +1,6 @@
+<p>{{ .Description }}</p>
+{{ .Content }}
+<nav>
+  {{ with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+  {{ with .Params.post }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">Read {{ .Title }} →</a>{{ end }}{{ end }}
+</nav>

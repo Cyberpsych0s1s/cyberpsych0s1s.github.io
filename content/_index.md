@@ -1,4 +1,5 @@
 ---
-title: "home"
-description: "the node of omar almahri. i like learning about low level systems, and looking for vulnerabilities in code, on the wired." 
+title: Omar Almahri
 ---
+
+I like to play minecraft, write code, and learn about better ways to consume caffeine and milk.

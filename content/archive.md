@@ -1,4 +1,0 @@
----
-title: "archive"
-layout: "archive"
----
