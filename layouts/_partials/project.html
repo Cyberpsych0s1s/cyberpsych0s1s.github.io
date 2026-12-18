@@ -1,6 +1,9 @@
-<p>{{ .Description }}</p>
-{{ .Content }}
-<nav>
-  {{ with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>{{ end }}
+<article class="contents">
+  {{ .Content }}
+  {{ with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener">View {{ $.Title }} on GitHub ↗</a>{{ end }}
   {{ with .Params.post }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">Read {{ .Title }} →</a>{{ end }}{{ end }}
+</article>
+<nav class="paths">
+  {{ with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<a href="/">← Home</a>{{ end }}
+  {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ else }}<a href="/">Home →</a>{{ end }}
 </nav>

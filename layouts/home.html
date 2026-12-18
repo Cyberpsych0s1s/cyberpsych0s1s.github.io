@@ -1,18 +1,21 @@
 {{ define "main" }}
-<div id=home><article><div id=cluster><button id=ink aria-label="Blink" title="Blink"><canvas id=eye width=480 height=286 aria-label="An eye following your pointer"></canvas></button></div>
-<div><h1>{{ .Title }}</h1>{{ .Content }}</div></article>
-<section>
-  <div class="bar"><h2>Notable Projects</h2></div>
-  <div id="projects">
-  {{ range (where site.RegularPages "Section" "projects").ByWeight }}
-    <a class="row" href="{{ .RelPermalink }}" data-project aria-haspopup="dialog"><b>{{ .Title }}</b><span>{{ .Description }}</span><em>+</em></a>
-    <template>{{ partial "project.html" . }}</template>
-  {{ end }}
-  </div>
-</section>
-<section>
-  <div class="bar"><h2>Writing</h2><a href="/devlogs/">Archive →</a></div>
-  {{ partial "posts.html" (first 5 (where site.RegularPages "Section" "devlogs").ByDate.Reverse) }}
-</section>
+<div class="name"><h1>{{ .Title }}<span>_</span></h1><div class="bio">{{ .Content }}</div></div>
+{{ partial "sketch.html" . }}
+<div class="spread">
+  <section>
+    <div class="noteshead"><h2>~/notes</h2><a class="archive" href="/devlogs/">Archive →</a></div>
+    {{ $notes := (where site.RegularPages "Section" "devlogs").ByDate.Reverse }}
+    {{ range first 1 $notes }}
+      <a class="story" href="{{ .RelPermalink }}">{{ .Title }} <span>↗</span></a>
+      <p class="quote">“{{ .Summary | plainify | truncate 150 }}”</p>
+      <p class="date">{{ .Date.Format "02 Jan 06" }}{{ with .Params.tags }} &nbsp; / &nbsp; {{ index . 0 }}{{ end }}</p>
+    {{ end }}
+    {{ partial "posts.html" (first 4 (after 1 $notes)) }}
+  </section>
+  <section><h2>~/code</h2><div class="projects">
+    {{ range (where site.RegularPages "Section" "projects").ByWeight }}
+      <a class="project" data-preview="{{ .Params.sketch | default 0 }}" href="{{ .RelPermalink }}"><span>{{ .Title }}</span><small>{{ .Description }}</small><span aria-hidden="true">→</span></a>
+    {{ end }}
+  </div></section>
 </div>
 {{ end }}

@@ -8,7 +8,7 @@ Built with Hugo Extended 0.162.1. Run these commands from the repository root.
 hugo server -D
 ```
 
-Open the URL Hugo prints. Drafts are visible locally with `-D`. Set `draft: false` when a page is ready and check that its date has passed in Dubai.
+Open the URL Hugo prints. Drafts are visible locally with `-D`. Set `draft: false` when a page is ready and check that its date has passed in UTC.
 
 ## Write a post
 
@@ -24,7 +24,7 @@ Edit `content/devlogs/my-post/index.md`. The folder name becomes the URL. Set th
 hugo new content projects/my-tool/index.md
 ```
 
-Set the title, description, and optional repo URL. Lower weights appear first. The description appears on the homepage and in the popup. Put additional Markdown below the header for the popup and standalone project page. Add an optional `post: /devlogs/my-post/` field for a related article link.
+Set the title, description, and optional repo URL. Lower weights appear first. The description appears on the homepage. Put project details below the header. The optional sketch field selects a drawing (1 for digon, 2 for ben, 3 for quert). Leave it out for text-only pages. Add an optional `post: /devlogs/my-post/` field for a related article link.
 
 ## Illustrate a post or project
 
@@ -40,9 +40,9 @@ The square brackets contain accessible alternative text. The quoted caption is o
 
 Edit the intro in `content/_index.md` and the social URLs in `hugo.toml`. Templates live under `layouts/`. The stylesheet, browser code, font and license live under `static/`.
 
-## Optional live eyes
+## Optional presence
 
-The cursor eye and ASCII identity work on a static host. For live visitors, start `node presence.cjs` in another terminal. Then run the following in PowerShell.
+The cursor eye and ASCII identity work on a static host. Find the ASCII identity under Colophon. For live visitors, start `node presence.cjs` in another terminal. Then run the following in PowerShell.
 
 ```powershell
 $env:HUGO_PARAMS_PRESENCEURL = "http://127.0.0.1:4199"

@@ -1,9 +1,10 @@
 ---
 category: devlog
-date: 2026-06-06T20:00:00
+date: 2026-06-06T16:00:00Z
 title: "stage zero"
 tags: ["digon"]
 reading_time: 3
+summary: "it usually doesn’t get past the parser, but this time i’m documenting it so i can’t forget it."
 ---
 
 ever since i began programming, i've had an itch in the back of my mind: create a programming language.

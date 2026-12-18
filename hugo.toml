@@ -1,7 +1,7 @@
 baseURL = "https://almahri.dev/"
 title = "Omar Almahri"
 locale = "en"
-timeZone = "Asia/Dubai"
+timeZone = "UTC"
 disableKinds = ["taxonomy", "term"]
 
 [params]

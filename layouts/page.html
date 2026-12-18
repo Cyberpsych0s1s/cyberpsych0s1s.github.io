@@ -1,19 +1,23 @@
 {{ define "main" }}
-<div id="readingPage">
-<a href="/">← Home</a>
-<h1>{{ .Title }}</h1>
-{{ if eq .Section "projects" }}
-  {{ partial "project.html" . }}
-{{ else if eq .Section "devlogs" }}
-  <small>{{ .Date.Format "02 Jan 06" }} · {{ .Params.category }}</small>
-  {{ .Content }}
-  <nav><a href="/devlogs/">All writing</a>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</nav>
-{{ else }}
-  {{ .Content }}
-  {{ with .Params.focus }}<p>{{ . }}</p>{{ end }}
-  {{ range $key := slice "building" "reading" "listening" "location" "mood" }}
-    {{ with index $.Params $key }}<h2>{{ $key }}</h2><p>{{ delimit . ", " | markdownify }}</p>{{ end }}
-  {{ end }}
-{{ end }}
+<div class="pagehead">
+  <div class="line"><a class="back" href="/">← Home</a>
+    <span class="meta">{{ if eq .Section "projects" }}{{ .Description }}{{ else if eq .Section "devlogs" }}{{ .Date.Format "02 Jan 06" }} · {{ .Params.category }}{{ end }}</span>
+  </div>
+  <h1>{{ .Title }}</h1>
 </div>
+{{ if .Params.sketch }}{{ partial "sketch.html" . }}{{ end }}
+<section class="read">
+  {{ if eq .Section "projects" }}
+    {{ partial "project.html" . }}
+  {{ else }}
+    <article class="contents">
+      {{ .Content }}
+      {{ with .Params.focus }}<p>{{ . }}</p>{{ end }}
+      {{ range $key := slice "building" "reading" "listening" "mood" }}
+        {{ with index $.Params $key }}<h2>{{ $key }}</h2><p>{{ if reflect.IsSlice . }}{{ delimit . ", " | markdownify }}{{ else }}{{ . }}{{ end }}</p>{{ end }}
+      {{ end }}
+    </article>
+    {{ if eq .Section "devlogs" }}<nav class="paths"><a href="/devlogs/">All writing</a>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</nav>{{ end }}
+  {{ end }}
+</section>
 {{ end }}

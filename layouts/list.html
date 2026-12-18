@@ -1,6 +1,6 @@
 {{ define "main" }}
-<div id="readingPage">
-<a href="/">← Home</a>
+<div class="pagehead index">
+<a class="back" href="/">← Home</a>
 <h1>{{ .Title }}</h1>
 {{ .Content }}
 {{ if eq .Section "devlogs" }}{{ partial "posts.html" .RegularPages.ByDate.Reverse }}
